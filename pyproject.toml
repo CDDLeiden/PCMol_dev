@@ -1,0 +1,88 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pcmol"
+version = "1.1.0"
+description = "Multi-target de novo molecule generation conditioned on AlphaFold2 protein embeddings"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Andrius Bernatavicius" },
+    { name = "Martin Sicho" },
+    { name = "Antonius P. A. Janssen" },
+    { name = "Alan Kai Hassen" },
+    { name = "Mike Preuss" },
+    { name = "Gerard J. P. van Westen" },
+]
+keywords = ["cheminformatics", "drug-design", "alphafold", "transformer", "smiles"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Chemistry",
+]
+
+# Lower bounds are the oldest versions this code is known to work with.
+# Upper bounds guard against the next major release changing behaviour underneath us.
+dependencies = [
+    # torch.amp.GradScaler(device, ...) is 2.3+; see pcmol/_compat.py.
+    "torch>=2.3,<3.0",
+    "numpy>=1.23,<3.0",
+    "pandas>=1.5,<3.0",
+    "rdkit>=2022.09.1",
+    "PyYAML>=6.0,<7.0",
+    "tqdm>=4.64",
+    "requests>=2.28,<3.0",
+]
+
+[project.optional-dependencies]
+train = ["wandb>=0.15", "matplotlib>=3.6"]
+standardize = ["papyrus-structure-pipeline>=0.0.5"]
+viz = ["matplotlib>=3.6", "mols2grid>=2.0"]
+dev = ["pytest>=7.2", "pytest-cov>=4.0"]
+
+[project.scripts]
+pcmol-generate = "pcmol.generate:main"
+pcmol-train = "pcmol.train:main"
+pcmol-download = "pcmol.utils.downloader:main"
+
+[project.urls]
+Homepage = "https://github.com/CDDLeiden/PCMol_dev"
+Upstream = "https://github.com/CDDLeiden/PCMol"
+Paper = "https://doi.org/10.1021/acs.jcim.4c00309"
+Embeddings = "https://zenodo.org/records/10671261"
+
+[tool.setuptools.packages.find]
+include = ["pcmol*"]
+
+[tool.setuptools.package-data]
+pcmol = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["error::DeprecationWarning:pcmol.*"]
+markers = ["network: test requires network access (deselected by default in CI)"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+# The SMILES enumerator is vendored from EBjerrum/SMILES-enumeration and is
+# kept close to upstream so it stays easy to diff against it.
+extend-exclude = ["pcmol/utils/smiles_enumerator.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
+ignore = [
+    "E501",    # line length is handled by the formatter
+    "SIM108",  # ternaries are not always clearer
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B011"]

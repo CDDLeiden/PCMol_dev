@@ -1,0 +1,7 @@
+# SHA-256 of the PCMol XL model archive (XL.tar), in `sha256sum` format.
+#
+# Not yet recorded. Run setup.sh once: it downloads the archive, prints the
+# digest it saw, and shows the one-line command to write it here. Then commit
+# this file, and every later install is verified automatically.
+#
+# PUT_THE_DIGEST_HERE  XL.tar

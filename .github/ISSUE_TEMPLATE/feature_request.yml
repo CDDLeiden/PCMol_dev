@@ -1,0 +1,45 @@
+name: Feature request
+description: Suggest an improvement to PCMol
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What are you trying to do that PCMol makes hard or impossible?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you would like instead
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Generation / sampling
+        - Training
+        - Model architecture
+        - Protein embeddings and targets
+        - Evaluation and metrics
+        - Packaging, CLI or docs
+        - Other
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: compat
+    attributes:
+      label: Compatibility
+      options:
+        - label: This would change what the model computes, so it needs to sit behind `ModelConfig.legacy_arch` (see docs/ARCHITECTURE_NOTES.md)
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you have considered

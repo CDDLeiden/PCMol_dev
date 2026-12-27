@@ -1,0 +1,30 @@
+# Conda environment for PCMol 1.1
+#
+# See pyproject.toml for the authoritative dependency list; this file exists for
+# the conda route only.
+#
+# NVIDIA DGX Spark (GB10, sm_121) and other Blackwell/aarch64 machines:
+# do NOT use this file's pytorch line. The conda and stock PyPI builds have no
+# sm_121 kernels. Create the environment without pytorch and install a CUDA 13
+# build first:
+#
+#   conda create -n pcmol python=3.12 && conda activate pcmol
+#   pip install torch --index-url https://download.pytorch.org/whl/cu130
+#   pip install -e ".[train,standardize]"
+
+name: pcmol
+channels:
+  - pytorch
+  - conda-forge
+
+dependencies:
+  - python>=3.10,<3.14
+  - pip
+  - ipykernel
+  # torch.amp.GradScaler(device, ...) requires 2.3 or newer.
+  - pytorch::pytorch>=2.3,<3.0
+  - pip:
+      # One editable install with the optional extras. Listing '-e .' and
+      # '.[train,standardize]' separately installed the package twice, the
+      # second one overwriting the editable install with a regular one.
+      - -e .[train,standardize]

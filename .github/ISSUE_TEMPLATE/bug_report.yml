@@ -1,0 +1,68 @@
+name: Bug report
+description: Something in PCMol does not work as documented
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to file this. For **security** issues
+        (anything involving downloads, checkpoint loading or archive extraction)
+        please follow SECURITY.md instead of opening a public issue.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you expected, and what you got instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce
+      description: The exact command or code, please.
+      placeholder: pcmol-generate --target P29275 --device cpu
+      render: shell
+    validations:
+      required: true
+
+  - type: textarea
+    id: traceback
+    attributes:
+      label: Full traceback or output
+      render: shell
+
+  - type: textarea
+    id: versions
+    attributes:
+      label: Versions
+      description: |
+        Output of:
+        python -c "import pcmol, torch, rdkit, sys; print(pcmol.__version__, torch.__version__, rdkit.__version__, sys.version)"
+      render: shell
+    validations:
+      required: true
+
+  - type: dropdown
+    id: device
+    attributes:
+      label: Device
+      options: ["CPU", "CUDA (single GPU)", "CUDA (multiple GPUs)"]
+    validations:
+      required: true
+
+  - type: input
+    id: target
+    attributes:
+      label: Target accession
+      description: If the problem is specific to one protein, which one?
+      placeholder: P29275
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: "`pytest` passes on my checkout (if not, please say so above — that is itself useful)"
+        - label: I am using the pretrained XL checkpoint as downloaded, not a retrained model
