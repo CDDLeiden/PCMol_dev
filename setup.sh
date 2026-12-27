@@ -43,7 +43,7 @@ fi
 MODEL_SHA256="${PCMOL_MODEL_SHA256:-}"
 if [ -z "${MODEL_SHA256}" ] && [ -f "${DIGEST_FILE}" ]; then
     # Accept either a bare digest or `sha256sum` output ("<digest>  XL.tar").
-    MODEL_SHA256="$(grep -vE '^\s*#' "${DIGEST_FILE}" | tr -s ' ' | cut -d' ' -f1 | head -n1)"
+    MODEL_SHA256="$(grep -vE '^\s*(#|$)' "${DIGEST_FILE}" | tr -s ' ' | cut -d' ' -f1 | head -n1 || true)"
 fi
 case "${MODEL_SHA256}" in
     *PUT_THE_DIGEST_HERE*|"") MODEL_SHA256="" ;;

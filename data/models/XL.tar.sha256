@@ -1,7 +1,7 @@
 # SHA-256 of the PCMol XL model archive (XL.tar), in `sha256sum` format.
 #
-# Not yet recorded. Run setup.sh once: it downloads the archive, prints the
-# digest it saw, and shows the one-line command to write it here. Then commit
-# this file, and every later install is verified automatically.
-#
-# PUT_THE_DIGEST_HERE  XL.tar
+# Recorded 2026-12-27 from the surfdrive download. This pins the archive so
+# that every install gets identical bytes and a mismatch fails hard. It is not
+# independent verification of what was uploaded — whoever published the file
+# should confirm this value.
+051fc64d3a21ab5bb0841f7d366b6a784f5dc3a350077f460828ed1ad9a07420  XL.tar
